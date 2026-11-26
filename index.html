@@ -52,8 +52,15 @@ button.armed{background:#33CC33;color:#0b1020;border-color:#33CC33}
 .tabs button img.gap{margin-right:6px}
 .tabs button img.mark{filter:brightness(0)}
 .tabs button.on img.mark{filter:none}
-button[data-tab="youtube"],button[data-tab="youtube-chat"]{color:#FF2D2D}
-button.on[data-tab="youtube"],button.on[data-tab="youtube-chat"]{color:#FF2D2D}
+button[data-tab="youtube"],button[data-tab="youtube-chat"],button[data-tab="youtube-browser"]{color:#FF2D2D}
+button.on[data-tab="youtube"],button.on[data-tab="youtube-chat"],button.on[data-tab="youtube-browser"]{color:#FF2D2D}
+.sep{color:var(--muted);font-size:16px;line-height:1;margin:0 8px 0 2px;align-self:center;user-select:none;pointer-events:none}
+.bubble-tab{position:relative}
+.bubble-menu{display:none;position:absolute;top:100%;left:0;z-index:8;margin-top:4px;min-width:148px;padding:4px;background:#121622;border:1px solid var(--border);border-radius:8px}
+.bubble-menu.open{display:flex;flex-direction:column;gap:4px}
+.bubble-menu button{display:block;width:100%;text-align:left;background:#18181b;color:var(--text);border-color:var(--border)}
+#bubblesTab{width:34px;height:30px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+#bubblesTab .ring{width:14px;height:14px;border:2px solid currentColor;border-radius:50%;display:block}
 .user-tab{display:inline-flex;gap:2px;align-items:center}
 button.tab-close{margin:0}
 button,input,select{
@@ -183,18 +190,31 @@ button[data-hview="gifts"].wait{background:orange;color:#111}
   <div class="app" id="app">
     <div class="chrome">
       <div class="tabs" id="tabs">
-        <button type="button" data-tab="browser" title="Browser"><img class="mark" src="webIcon.png" alt="Browser"></button>
-        <button type="button" data-tab="twitch-chat" title="Twitch Chat"><img class="gap" src="twitchIcon.png" alt="">Chat</button>
-        <button type="button" data-tab="all" title="Both chats"><img src="DuoChat.png" alt="Both chats"></button>
+        <button type="button" data-tab="browser" title="Main Twitch Browser"><img class="mark" src="webIcon.png" alt="Twitch Browser"></button>
+        <button type="button" data-tab="youtube-browser" title="YouTube Browser"><img src="youtubeIcon.png" alt="YouTube Browser"></button>
+        <span class="sep" aria-hidden="true">|</span>
+        <button type="button" data-tab="twitch-chat" title="Twitch Web Chat"><img class="gap" src="twitchIcon.png" alt="">Chat</button>
+        <button type="button" data-tab="twitch-irc" title="Twitch IRC Chat"><img class="gap" src="ircIcon.png" alt="">Chat</button>
+        <button type="button" data-tab="youtube-chat" title="YouTube Web Chat"><img class="gap" src="youtubeIcon.png" alt="">Chat</button>
+        <span class="sep" aria-hidden="true">|</span>
+        <button type="button" data-tab="all" title="All"><img src="DuoChat.png" alt="All"></button>
         <button type="button" data-tab="twitch" title="Twitch"><img src="twitchIcon.png" alt="Twitch"></button>
         <button type="button" data-tab="youtube" title="YouTube"><img src="youtubeIcon.png" alt="YouTube"></button>
-        <button type="button" data-tab="youtube-chat" title="YouTube Chat"><img class="gap" src="youtubeIcon.png" alt="">Chat</button>
-        <button type="button" data-tab="chat-bubbles">Chat Bubbles</button>
-        <button type="button" data-tab="highlights" title="Highlights"><img class="mark" src="highlightIcon.png" alt="Highlights"></button>
-        <button type="button" data-tab="forget" title="ForgetMeNot"><img class="mark" src="forgetmenotIcon.png" alt="ForgetMeNot"></button>
-        <button type="button" data-tab="words">Word Bubbles</button>
-        <span id="userTabs"></span>
         <span id="logTab"></span>
+        <span class="sep" aria-hidden="true">|</span>
+        <button type="button" data-tab="highlights" title="Highlights"><img class="mark" src="highlightIcon.png" alt="Highlights"></button>
+        <span class="sep" aria-hidden="true">|</span>
+        <button type="button" data-tab="forget" title="ForgetMeNot"><img class="mark" src="forgetmenotIcon.png" alt="ForgetMeNot"></button>
+        <span class="sep" aria-hidden="true">|</span>
+        <span class="bubble-tab">
+          <button type="button" id="bubblesTab" title="Chat and Word bubbles" aria-label="Bubbles"><span class="ring"></span></button>
+          <span id="bubbleMenu" class="bubble-menu">
+            <button type="button" data-tab="chat-bubbles">Chat Bubbles</button>
+            <button type="button" data-tab="words">Word Bubbles</button>
+          </span>
+        </span>
+        <span id="userTabs"></span>
+        <span class="sep" aria-hidden="true">|</span>
         <button type="button" data-tab="copied" title="ScratchPad"><img class="mark" src="scratchpadIcon.png" alt="ScratchPad"></button>
       </div>
       <div class="brand">
@@ -464,14 +484,14 @@ button[data-hview="gifts"].wait{background:orange;color:#111}
         <div class="log lessons">
           <article>
             <h2>This page</h2>
-            <p>DuoChat reads Twitch and YouTube live chat together. Twitch chat arrives through EventSub. YouTube still uses the page. IRC is optional. This is an interactive mock of the app. Click a top button, or swipe that row, to change screens. The page itself does not scroll. Chat Bubbles and Word Bubbles are Browser bookmarks, not tabs. Ctrl+Shift+F floats the open panel, Ctrl+Shift+X docks it, Ctrl+Shift+S opens Setup. ScratchPad's DuoPaint is the real drawing sheet from the app.</p>
+            <p>DuoChat reads Twitch and YouTube live chat together. Twitch chat arrives through EventSub. YouTube still uses the page. IRC is optional. This is an interactive mock of the app. Click a top button, or swipe that row, to change screens. The page itself does not scroll. A | splits the row into Web, Chat, Messages, Highlights, ForgetMeNot, Bubbles, and ScratchPad. The Bubbles circle opens Chat Bubbles and Word Bubbles. Ctrl+Shift+F floats the open panel, Ctrl+Shift+X docks it, Ctrl+Shift+S opens Setup. ScratchPad's DuoPaint is the real drawing sheet from the app.</p>
       
       <h2>How chat arrives</h2>
       <p>Twitch chat comes from Twitch's official EventSub feed. In Setup, paste the same client id you use for IRC, then click EventSub. Twitch shows a code. Enter it at twitch.tv/activate. After that, DuoChat listens for the checked channel and shows badge pictures. YouTube chat still comes from the page. Twitch IRC is optional. You do not have to turn it on.</p>
     </article>
     <article>
       <h2>Tabs</h2>
-      <p>While DuoChat opens today's log and the saved rooms, DuoChat.png sits in the middle of the window. That splash goes away when startup is ready. The tab buttons sit in one row in front of the DuoChat 2.0 title. Browser, Highlights, ScratchPad, and ForgetMeNot show their pictures on the tab. Twitch IRC Chat shows the purple IRC picture, then Chat. When more tabs open, the row wraps onto a second line. 'Browser' is first on Windows and shows the stream. Its bookmarks include Chat Bubbles and Word Bubbles, which open ChatBubbles.html and WordBubbles.html beside DuoChat.exe and pack one saved log when you choose a file. 'Twitch Chat' and 'YouTube Chat' are the live chat rooms. They show the chat only and stay open while you look at the log. 'All' mixes both rooms by the clock. On All, Twitch, and YouTube, a Twitch line starts with the Twitch picture and a YouTube line starts with the YouTube picture. Twitch Chat, YouTube Chat, and Twitch IRC Chat start with the time. 'Twitch' and 'YouTube' each keep one room. 'Highlights' keeps the lines you might have missed. 'ForgetMeNot' keeps track of who you greeted. 'ScratchPad' is the last tab. Inside it, 'No Room' drafts a message, 'DuoPaint' is the drawing sheet, 'Copied' keeps the lines you copied, and 'Notes' is last. On Android, 'Chat Bubbles' draws 100 messages at a time as circles, 'Word Bubbles' packs the top words from 40 up to 1000, and 'Setup' can show an 'Error Logs' tab just before 'Copied'. Swipe the top buttons left or right to pull the next screen over. A drag inside a screen does not change tabs. The row ends at the first and last tab. The practice buttons still include the Android Chat Bubbles and Word Bubbles screens.</p>
+      <p>While DuoChat opens today's log and the saved rooms, DuoChat.png sits in the middle of the window. That splash goes away when startup is ready. The tab buttons sit in one row in front of the DuoChat 2.0 title, split by |. Web is the Twitch browser and the YouTube browser. Chat is Twitch Chat, Twitch IRC Chat when that switch is on, and YouTube Chat. Messages is All, Twitch, and YouTube. Then Highlights, ForgetMeNot, Bubbles, and ScratchPad. Browser, Highlights, ScratchPad, and ForgetMeNot show their pictures on the tab. Twitch IRC Chat shows the purple IRC picture, then Chat. The Bubbles circle opens Chat Bubbles and Word Bubbles. When more tabs open, the row wraps onto a second line. 'Browser' is first on Windows and shows the stream. Its bookmarks include Chat Bubbles and Word Bubbles, which open ChatBubbles.html and WordBubbles.html beside DuoChat.exe and pack one saved log when you choose a file. 'Twitch Chat' and 'YouTube Chat' are the live chat rooms. They show the chat only and stay open while you look at the log. 'All' mixes both rooms by the clock. On All, Twitch, and YouTube, a Twitch line starts with the Twitch picture and a YouTube line starts with the YouTube picture. Twitch Chat, YouTube Chat, and Twitch IRC Chat start with the time. 'Twitch' and 'YouTube' each keep one room. 'Highlights' keeps the lines you might have missed. 'ForgetMeNot' keeps track of who you greeted. 'ScratchPad' is the last tab. Inside it, 'No Room' drafts a message, 'DuoPaint' is the drawing sheet, 'Copied' keeps the lines you copied, and 'Notes' is last. On Android, 'Chat Bubbles' draws 100 messages at a time as circles, 'Word Bubbles' packs the top words from 40 up to 1000, and 'Setup' can show an 'Error Logs' tab just before 'Copied'. Swipe the top buttons left or right to pull the next screen over. A drag inside a screen does not change tabs. The row ends at the first and last tab. Chat Bubbles and Word Bubbles open from the Bubbles circle.</p>
     </article>
     <article>
       <h2>The top bar</h2>
@@ -661,10 +681,12 @@ const captions = {
   twitch:"'Twitch' keeps the purple rows. This room is the void pizza. This is a mock up. When online, real Twitch channel emotes are shown.",
   youtube:"'YouTube' keeps the dark rows with the red edge. This room is the potato argument.",
   "twitch-chat":"'Twitch Chat' is the live Twitch room. It is the chat only, with no stream video and no stream audio. This is a mock up of that page. The real page stays open while you look at the other tabs. When online, real Twitch channel emotes are shown.",
+  "twitch-irc":"'Twitch IRC Chat' is the checked channel over IRC. It sits in the Chat group when that switch is on. This is a mock up of that tab. A name color comes from IRC. The list shows the last 600 lines of today's IRC file.",
   "youtube-chat":"'YouTube Chat' is the live YouTube room. It is the chat only, with no stream video and no stream audio. This is a mock up of that page. The real page stays open while you look at the other tabs.",
+  "youtube-browser":"'YouTube Browser' sits beside the Twitch browser. It opens the streaming channel. The live video is a link on that page.",
   "chat-bubbles":"This practice screen is the Android 'Chat Bubbles' tab. It draws 100 messages at a time. Latest, on the right, follows new lines. Start, on the left, shows the first 100 and stays still. This practice log uses a shorter window so the slider has somewhere to move. A short line is a small circle. A longer line grows so the time and the paragraph fit. Pinch to zoom and drag with two fingers. Zoomed in, circles outside the window are skipped. On Windows, Chat Bubbles is a Browser bookmark. It opens ChatBubbles.html beside DuoChat.exe and packs one saved log when you choose a file.",
   highlights:"'Highlights' shows one view at a time. Highlights lists lines with your highlight words, and taters starts in orange. Channel lists lines from or about the open Twitch channel. Me lists lines that mention or reply to your Me name from 'Setup', including a highlight word that starts that name. A line goes to one button, and Me comes before Channel. Opening a button shows the lines already waiting there. System lists redeems and the other System lines. Subs and gifts move to Gifts/Subs as the System message, one line for each person. One gift or many from the same person is one line, and a community gift keeps the line that says they are gifting. StreamElements lists those lines. A waiting name stays orange until you click it, and that button is marked Replied. A new line turns the Highlights button orange until you click each one, and the button it came from shows a count when more than one is waiting. Clicking a line removes it. Clear removes every item on the open button, including Gifts/Subs. If chat runs past while you are typing, this tab is the list you missed. Drag the tab down to open it in its own window, and click X on that panel to dock it back.",
-  browser:"'Browser' is the first tab on Windows. It opens the default Twitch channel with the stream, and Home goes back there. Bookmarks starts with Google, Twitch, YouTube, Discord, Slither, Moonlander, Pac-Man, Torus, and DuoChat. Bookmark this page adds the open page, and Remove takes one off the list. It keeps its own logins, history, and extensions apart from the chat tabs. Swipe the top buttons to change screens. Drag the tab down to open it in its own window, and click X on that panel to dock it back.",
+  browser:"'Browser' is the first tab on Windows. It opens the default Twitch channel with the stream, and Home goes back there. The YouTube browser sits beside it and opens the streaming channel. Bookmarks starts with Google, Twitch, YouTube, Discord, Slither, Moonlander, Pac-Man, Torus, and DuoChat. Bookmark this page adds the open page, and Remove takes one off the list. It keeps its own logins, history, and extensions apart from the chat tabs. Swipe the top buttons to change screens. Drag the tab down to open it in its own window, and click X on that panel to dock it back.",
   guide:"Guide keeps the notes for this page. The page itself does not scroll. Click a top button, or swipe that row, to change screens. A list inside a screen still scrolls.",
   forget:"'ForgetMeNot' gives each name one button. The columns are Green - Arrivals, Blue - Chatters, Magenta - Parted, and Grey - Unknowns. A nick named by System or StreamElements is an arrival too. Click Build, then the green Copy button: those names become chatters and are saved for the session. Fill chats, when on, also puts that line in the Twitch Chat box and the Twitch IRC Chat box. Enter sends it there. Switch to Goodbye, Build again, and Copy turns them parted. A parted name stays parted when they speak or when you say hello, and you move them back to chatters with the mouse. Parted names outline their chat lines and paint their Twitch IRC rows magenta. A chatter line is outlined in that nickname's color. An Arrival line keeps a green wash and italic text until you say hello. Nick tint, when on, also paints a light tint of the nickname color behind the row. Text shadow, when on, draws one dark copy of the nickname and the message, one pixel down and to the left, with the letter in front. The clock, emotes, and orange chips stay plain. White and Pink use dark gray. Twitch's web page is unchanged. A bot line is skipped. Unknowns leave the greeting count and stay when the other columns clear. Right-click or click a button to add @name to the line. On an offline day a name stays green until you greet them, then stays blue. Each name has one color. The time on the ForgetMeNot panel stays where you set it. Choose an hour, then press Set. That resets every button so they start at that hour. When the Twitch stream ends, the buttons clear 15 minutes later. Set a time to start them again. Arrivals stay green until you say hello, including after a restart and a new day's log. The log file starts at midnight.",
   copied:"'ScratchPad' is the last tab. 'No Room' drafts a message. The # mark is a fake chat room: type and press Enter to see a chat line. Click # and it reads abc, and the page is a plain editor like Notepad. Enter starts a new line, and you can paste as many times as you want. Nothing is posted or sent. 'DuoPaint' draws on this page: brush, smudge, eraser, a color wheel, three layers, zoom, and Save PNG. 'Copied' keeps lines you copied. Delete works only on Copied. Two lines are already here: Granger’s crust, and Mithrandir’s timeout.",
@@ -1275,7 +1297,7 @@ function applyTabLook(){
 function fitTabLook(){
   const look = tabLooks[tabStep];
   const tabs = $("tabs");
-  const buttons = [...tabs.querySelectorAll("button")];
+  const buttons = [...tabs.querySelectorAll("button")].filter(b=>!b.closest(".bubble-menu"));
   const base = parseFloat(look.font);
   const pads = buttons.map(b=>(b.classList.contains("tab-close") ? look.close : look.pad).split(" ").map(Number));
   const paint = scale=>buttons.forEach((b, i)=>{
@@ -1495,27 +1517,38 @@ function paintChatBubbles(){
 }
 function show(next){
   tab = next;
-  document.querySelectorAll("#tabs > button, #setup, #guide").forEach(b=>b.classList.toggle("on", b.dataset.tab===next));
+  document.querySelectorAll("#tabs button[data-tab], #setup, #guide").forEach(b=>b.classList.toggle("on", b.dataset.tab===next));
+  $("bubblesTab").classList.toggle("on", next==="chat-bubbles" || next==="words");
   $("setup").classList.toggle("on", next==="setup");
   $("guide").classList.toggle("on", next==="guide");
   document.querySelectorAll(".page").forEach(p=>p.classList.remove("show"));
   $("userPanel").classList.remove("show");
-  if (next==="browser"){
+  if (next==="browser" || next==="youtube-browser"){
     document.querySelector('[data-page="live"]').classList.add("show");
-    $("liveUrl").textContent = `twitch.tv/${guideChannel}`;
-    $("liveBody").textContent = "This is a mock up of the 'Browser' tab. In the app it opens the default Twitch channel with the stream video and sound. Home goes back there. Bookmarks starts with Google, Twitch, YouTube, Discord, Slither, Moonlander, Pac-Man, Torus, and DuoChat. History, its own logins, and its own extensions stay apart from the chat tabs.";
-    $("liveNote").textContent = "'Browser' is the first tab on Windows. 'Twitch Chat' is next. Swipe the top buttons to move between them.";
+    const yt = next==="youtube-browser";
+    $("liveUrl").textContent = yt ? "youtube.com/@channel" : `twitch.tv/${guideChannel}`;
+    $("liveBody").textContent = yt
+      ? "This is a mock up of the YouTube browser. In the app it opens the streaming channel beside the Twitch browser. The live video is a link on this page."
+      : "This is a mock up of the 'Browser' tab. In the app it opens the default Twitch channel with the stream video and sound. Home goes back there. Bookmarks starts with Google, Twitch, YouTube, Discord, Slither, Moonlander, Pac-Man, Torus, and DuoChat. History, its own logins, and its own extensions stay apart from the chat tabs.";
+    $("liveNote").textContent = yt
+      ? "The YouTube browser sits beside the Twitch browser. A | separates Web from Chat."
+      : "The Twitch browser is first. The YouTube browser sits beside it. A | separates Web from Chat.";
   } else if (next==="forget"){
     document.querySelector('[data-page="forget"]').classList.add("show");
     paintForget();
-  } else if (next==="twitch-chat"||next==="youtube-chat"){
+  } else if (next==="twitch-chat"||next==="youtube-chat"||next==="twitch-irc"){
     document.querySelector('[data-page="live"]').classList.add("show");
     const yt = next==="youtube-chat";
-    $("liveUrl").textContent = yt?"youtube.com/live_chat":"twitch.tv/popout/chat";
-    $("liveBody").textContent = yt
+    const irc = next==="twitch-irc";
+    $("liveUrl").textContent = irc ? `irc.twitch.tv #${guideChannel}` : yt ? "youtube.com/live_chat" : "twitch.tv/popout/chat";
+    $("liveBody").textContent = irc
+      ? "This is a mock up of 'Twitch IRC Chat'. It shows the checked channel. A name color comes from IRC, and the list is the last 600 lines of today's IRC file."
+      : yt
       ? "This is a mock up of the 'YouTube Chat' room. The real page is the chat only, with no stream video and no stream audio."
       : "This is a mock up of the 'Twitch Chat' room. The real page is the chat only, with no stream video and no stream audio.";
-    $("liveNote").textContent = yt
+    $("liveNote").textContent = irc
+      ? "Twitch IRC Chat sits in the Chat group when that switch is on."
+      : yt
       ? "'YouTube Chat' stays open while you look at the other tabs."
       : "'Twitch Chat' stays open while you look at the other tabs. When online, real Twitch channel emotes are shown.";
   } else if (next==="chat-bubbles"){
@@ -1616,9 +1649,17 @@ $("tabs").onclick = e=>{
     show("words");
     return;
   }
+  if (button.id==="bubblesTab"){
+    $("bubbleMenu").classList.toggle("open");
+    return;
+  }
+  $("bubbleMenu").classList.remove("open");
   if (button.dataset.tab==="words"){ wordUser=""; viewCustom=false; }
   if (button.dataset.tab){ notes=[]; show(button.dataset.tab); }
 };
+document.addEventListener("click", e=>{
+  if (!e.target.closest(".bubble-tab")) $("bubbleMenu").classList.remove("open");
+});
 $("setup").onclick = ()=>show("setup");
 $("guide").onclick = ()=>show("guide");
 $("openLog").onclick = ()=>openSavedLog();
@@ -2023,11 +2064,12 @@ $("chatCloud").addEventListener("click", e=>{
 });
 let screenDrag=null;
 function screenList(){
-  const list=["browser","twitch-chat","all","twitch","youtube","youtube-chat","chat-bubbles","highlights"];
-  if ($("forgetToggle").checked) list.push("forget");
-  list.push("words");
-  userTabs.forEach(name=>list.push("user:"+name));
+  const list=["browser","youtube-browser","twitch-chat","twitch-irc","youtube-chat","all","twitch","youtube"];
   if (savedDay) list.push("log-viewer");
+  list.push("highlights");
+  if ($("forgetToggle").checked) list.push("forget");
+  list.push("chat-bubbles","words");
+  userTabs.forEach(name=>list.push("user:"+name));
   list.push("copied");
   return list;
 }
