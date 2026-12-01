@@ -116,6 +116,14 @@ mark{background:orange;color:#111;border-radius:2px}
 .panel h2{margin:0;font-size:15px}
 .note{padding:18px 20px;color:var(--muted)}
 .note strong{color:var(--text)}
+.page[data-page="setup"]{overflow:auto}
+.page[data-page="setup"]>*{flex:none}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:10px}
+.shots.wide{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
+.shots figure{margin:0;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:#0e0e10}
+.shots a{display:block}
+.shots img{display:block;width:100%;height:auto}
+.shots figcaption{padding:6px 10px;font-size:12px;color:var(--muted);border-top:1px solid var(--border)}
 .browser{margin:0 16px 16px;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:#101014;flex:1}
 .browser header{background:#202028;color:var(--muted);padding:8px 12px;font-size:12px}
 .browser .body{padding:28px}
@@ -417,7 +425,33 @@ button[data-hview="gifts"].wait{background:orange;color:#111}
       </section>
       <section class="page" data-page="setup">
         <div class="note"><strong>Setup</strong> remembers the Twitch channel, the YouTube video, and the window size. The color buttons change the window. Chat rows keep their own colors.</div>
-        <div class="note"><strong>Demo</strong> is at the top of Setup on Windows. Try the demo restarts DuoChat with a fake Twitch and YouTube chat that plays on a loop, the same practice rooms as this page. Every tab works. A line you send joins the fake chat and goes nowhere else. Your rooms, logs, and settings are not touched. Leave demo restarts DuoChat with them.</div>
+        <div class="note"><strong>Demo</strong> is at the top of Setup on Windows. Try the demo restarts DuoChat with a fake Twitch and YouTube chat that plays on a loop, the same practice rooms as this page. Every tab works. A line you send joins the fake chat and goes nowhere else. Your rooms, logs, and settings are not touched. Leave demo restarts DuoChat with them.
+          <div class="shots wide">
+            <figure><a href="Guide/messages.png" target="_blank"><img loading="lazy" src="Guide/messages.png" alt="All tab in the demo"></a><figcaption>All</figcaption></figure>
+            <figure><a href="Guide/twitch-chat.png" target="_blank"><img loading="lazy" src="Guide/twitch-chat.png" alt="Twitch Chat tab in the demo"></a><figcaption>Twitch Chat</figcaption></figure>
+            <figure><a href="Guide/youtube-chat.png" target="_blank"><img loading="lazy" src="Guide/youtube-chat.png" alt="YouTube Chat tab in the demo"></a><figcaption>YouTube Chat</figcaption></figure>
+            <figure><a href="Guide/highlights.png" target="_blank"><img loading="lazy" src="Guide/highlights.png" alt="Highlights tab in the demo"></a><figcaption>Highlights</figcaption></figure>
+            <figure><a href="Guide/forgetmenot.png" target="_blank"><img loading="lazy" src="Guide/forgetmenot.png" alt="ForgetMeNot tab in the demo"></a><figcaption>ForgetMeNot</figcaption></figure>
+          </div>
+        </div>
+        <div class="note">
+          <strong>Setup in the Windows app</strong> is shown below, captured from the demo. Click a picture to open it full size. The practice controls further down work on this page.
+          <div class="shots">
+            <figure><a href="Guide/setup-demo.png" target="_blank"><img loading="lazy" src="Guide/setup-demo.png" alt="Demo"></a><figcaption>Demo</figcaption></figure>
+            <figure><a href="Guide/setup-rooms.png" target="_blank"><img loading="lazy" src="Guide/setup-rooms.png" alt="Rooms"></a><figcaption>Rooms</figcaption></figure>
+            <figure><a href="Guide/setup-twitch-channels.png" target="_blank"><img loading="lazy" src="Guide/setup-twitch-channels.png" alt="Twitch channels"></a><figcaption>Twitch channels</figcaption></figure>
+            <figure><a href="Guide/setup-youtube-streaming-channel.png" target="_blank"><img loading="lazy" src="Guide/setup-youtube-streaming-channel.png" alt="YouTube streaming channel"></a><figcaption>YouTube streaming channel</figcaption></figure>
+            <figure><a href="Guide/setup-highlights.png" target="_blank"><img loading="lazy" src="Guide/setup-highlights.png" alt="Highlights and ForgetMeNot"></a><figcaption>Highlights and ForgetMeNot</figcaption></figure>
+            <figure><a href="Guide/setup-daily-logs.png" target="_blank"><img loading="lazy" src="Guide/setup-daily-logs.png" alt="Daily logs"></a><figcaption>Daily logs</figcaption></figure>
+            <figure><a href="Guide/setup-past-twitch-chat.png" target="_blank"><img loading="lazy" src="Guide/setup-past-twitch-chat.png" alt="Past Twitch chat"></a><figcaption>Past Twitch chat</figcaption></figure>
+            <figure><a href="Guide/setup-readability.png" target="_blank"><img loading="lazy" src="Guide/setup-readability.png" alt="Readability"></a><figcaption>Readability</figcaption></figure>
+            <figure><a href="Guide/setup-message-buttons.png" target="_blank"><img loading="lazy" src="Guide/setup-message-buttons.png" alt="Message buttons"></a><figcaption>Message buttons</figcaption></figure>
+            <figure><a href="Guide/setup-panel-spacing.png" target="_blank"><img loading="lazy" src="Guide/setup-panel-spacing.png" alt="Panel spacing"></a><figcaption>Panel spacing</figcaption></figure>
+            <figure><a href="Guide/setup-tab-buttons.png" target="_blank"><img loading="lazy" src="Guide/setup-tab-buttons.png" alt="Tab buttons"></a><figcaption>Tab buttons</figcaption></figure>
+            <figure><a href="Guide/setup-background.png" target="_blank"><img loading="lazy" src="Guide/setup-background.png" alt="Background"></a><figcaption>Background</figcaption></figure>
+            <figure><a href="Guide/setup-graphics.png" target="_blank"><img loading="lazy" src="Guide/setup-graphics.png" alt="Graphics"></a><figcaption>Graphics</figcaption></figure>
+          </div>
+        </div>
         <div class="note">
           <strong>Highlights</strong> keep a color on every matching word. The note stays with that color. Click a default color note to hear it. Highlight channel paints the open Twitch name in green. This practice log starts with taters and does not chime.
           <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
