@@ -121,7 +121,13 @@ mark{background:orange;color:#111;border-radius:2px}
 .shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:10px}
 .shots.wide{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
 .shots figure{margin:0;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:#0e0e10}
-.shots a{display:block}
+.shots a{display:block;cursor:pointer}
+#shotView{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:28px 20px;background:rgba(0,0,0,.84)}
+#shotView[hidden]{display:none}
+#shotView figure{margin:0;max-width:min(1200px,100%);max-height:100%;display:flex;flex-direction:column;align-items:center;gap:8px}
+#shotView img{display:block;max-width:100%;max-height:calc(100vh - 110px);width:auto;height:auto;border-radius:8px;box-shadow:0 12px 40px rgba(0,0,0,.45)}
+#shotView figcaption{color:#fff;font-size:14px}
+#shotClose{position:absolute;top:14px;right:14px;border:0;border-radius:8px;padding:8px 14px;background:#fff;color:#111;font:600 14px system-ui,sans-serif;cursor:pointer}
 .shots img{display:block;width:100%;height:auto}
 .shots figcaption{padding:6px 10px;font-size:12px;color:var(--muted);border-top:1px solid var(--border)}
 .browser{margin:0 16px 16px;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:#101014;flex:1}
@@ -427,29 +433,29 @@ button[data-hview="gifts"].wait{background:orange;color:#111}
         <div class="note"><strong>Setup</strong> remembers the Twitch channel, the YouTube video, and the window size. The color buttons change the window. Chat rows keep their own colors.</div>
         <div class="note"><strong>Demo</strong> is at the top of Setup on Windows. Try the demo restarts BluberryJam with a fake Twitch and YouTube chat that plays on a loop, the same practice rooms as this page. Every tab works. A line you send joins the fake chat and goes nowhere else. Your rooms, logs, and settings are not touched. Leave demo restarts BluberryJam with them.
           <div class="shots wide">
-            <figure><a href="Guide/messages.png" target="_blank"><img loading="lazy" src="Guide/messages.png" alt="All tab in the demo"></a><figcaption>All</figcaption></figure>
-            <figure><a href="Guide/twitch-chat.png" target="_blank"><img loading="lazy" src="Guide/twitch-chat.png" alt="Twitch Chat tab in the demo"></a><figcaption>Twitch Chat</figcaption></figure>
-            <figure><a href="Guide/youtube-chat.png" target="_blank"><img loading="lazy" src="Guide/youtube-chat.png" alt="YouTube Chat tab in the demo"></a><figcaption>YouTube Chat</figcaption></figure>
-            <figure><a href="Guide/highlights.png" target="_blank"><img loading="lazy" src="Guide/highlights.png" alt="Highlights tab in the demo"></a><figcaption>Highlights</figcaption></figure>
-            <figure><a href="Guide/forgetmenot.png" target="_blank"><img loading="lazy" src="Guide/forgetmenot.png" alt="ForgetMeNot tab in the demo"></a><figcaption>ForgetMeNot</figcaption></figure>
+            <figure><a href="Guide/messages.png"><img loading="lazy" src="Guide/messages.png" alt="All tab in the demo"></a><figcaption>All</figcaption></figure>
+            <figure><a href="Guide/twitch-chat.png"><img loading="lazy" src="Guide/twitch-chat.png" alt="Twitch Chat tab in the demo"></a><figcaption>Twitch Chat</figcaption></figure>
+            <figure><a href="Guide/youtube-chat.png"><img loading="lazy" src="Guide/youtube-chat.png" alt="YouTube Chat tab in the demo"></a><figcaption>YouTube Chat</figcaption></figure>
+            <figure><a href="Guide/highlights.png"><img loading="lazy" src="Guide/highlights.png" alt="Highlights tab in the demo"></a><figcaption>Highlights</figcaption></figure>
+            <figure><a href="Guide/forgetmenot.png"><img loading="lazy" src="Guide/forgetmenot.png" alt="ForgetMeNot tab in the demo"></a><figcaption>ForgetMeNot</figcaption></figure>
           </div>
         </div>
         <div class="note">
           <strong>Setup in the Windows app</strong> is shown below, captured from the demo. Click a picture to open it full size. The practice controls further down work on this page.
           <div class="shots">
-            <figure><a href="Guide/setup-demo.png" target="_blank"><img loading="lazy" src="Guide/setup-demo.png" alt="Demo"></a><figcaption>Demo</figcaption></figure>
-            <figure><a href="Guide/setup-rooms.png" target="_blank"><img loading="lazy" src="Guide/setup-rooms.png" alt="Rooms"></a><figcaption>Rooms</figcaption></figure>
-            <figure><a href="Guide/setup-twitch-channels.png" target="_blank"><img loading="lazy" src="Guide/setup-twitch-channels.png" alt="Twitch channels"></a><figcaption>Twitch channels</figcaption></figure>
-            <figure><a href="Guide/setup-youtube-streaming-channel.png" target="_blank"><img loading="lazy" src="Guide/setup-youtube-streaming-channel.png" alt="YouTube streaming channel"></a><figcaption>YouTube streaming channel</figcaption></figure>
-            <figure><a href="Guide/setup-highlights.png" target="_blank"><img loading="lazy" src="Guide/setup-highlights.png" alt="Highlights and ForgetMeNot"></a><figcaption>Highlights and ForgetMeNot</figcaption></figure>
-            <figure><a href="Guide/setup-daily-logs.png" target="_blank"><img loading="lazy" src="Guide/setup-daily-logs.png" alt="Daily logs"></a><figcaption>Daily logs</figcaption></figure>
-            <figure><a href="Guide/setup-past-twitch-chat.png" target="_blank"><img loading="lazy" src="Guide/setup-past-twitch-chat.png" alt="Past Twitch chat"></a><figcaption>Past Twitch chat</figcaption></figure>
-            <figure><a href="Guide/setup-readability.png" target="_blank"><img loading="lazy" src="Guide/setup-readability.png" alt="Readability"></a><figcaption>Readability</figcaption></figure>
-            <figure><a href="Guide/setup-message-buttons.png" target="_blank"><img loading="lazy" src="Guide/setup-message-buttons.png" alt="Message buttons"></a><figcaption>Message buttons</figcaption></figure>
-            <figure><a href="Guide/setup-panel-spacing.png" target="_blank"><img loading="lazy" src="Guide/setup-panel-spacing.png" alt="Panel spacing"></a><figcaption>Panel spacing</figcaption></figure>
-            <figure><a href="Guide/setup-tab-buttons.png" target="_blank"><img loading="lazy" src="Guide/setup-tab-buttons.png" alt="Tab buttons"></a><figcaption>Tab buttons</figcaption></figure>
-            <figure><a href="Guide/setup-background.png" target="_blank"><img loading="lazy" src="Guide/setup-background.png" alt="Background"></a><figcaption>Background</figcaption></figure>
-            <figure><a href="Guide/setup-graphics.png" target="_blank"><img loading="lazy" src="Guide/setup-graphics.png" alt="Graphics"></a><figcaption>Graphics</figcaption></figure>
+            <figure><a href="Guide/setup-demo.png"><img loading="lazy" src="Guide/setup-demo.png" alt="Demo"></a><figcaption>Demo</figcaption></figure>
+            <figure><a href="Guide/setup-rooms.png"><img loading="lazy" src="Guide/setup-rooms.png" alt="Rooms"></a><figcaption>Rooms</figcaption></figure>
+            <figure><a href="Guide/setup-twitch-channels.png"><img loading="lazy" src="Guide/setup-twitch-channels.png" alt="Twitch channels"></a><figcaption>Twitch channels</figcaption></figure>
+            <figure><a href="Guide/setup-youtube-streaming-channel.png"><img loading="lazy" src="Guide/setup-youtube-streaming-channel.png" alt="YouTube streaming channel"></a><figcaption>YouTube streaming channel</figcaption></figure>
+            <figure><a href="Guide/setup-highlights.png"><img loading="lazy" src="Guide/setup-highlights.png" alt="Highlights and ForgetMeNot"></a><figcaption>Highlights and ForgetMeNot</figcaption></figure>
+            <figure><a href="Guide/setup-daily-logs.png"><img loading="lazy" src="Guide/setup-daily-logs.png" alt="Daily logs"></a><figcaption>Daily logs</figcaption></figure>
+            <figure><a href="Guide/setup-past-twitch-chat.png"><img loading="lazy" src="Guide/setup-past-twitch-chat.png" alt="Past Twitch chat"></a><figcaption>Past Twitch chat</figcaption></figure>
+            <figure><a href="Guide/setup-readability.png"><img loading="lazy" src="Guide/setup-readability.png" alt="Readability"></a><figcaption>Readability</figcaption></figure>
+            <figure><a href="Guide/setup-message-buttons.png"><img loading="lazy" src="Guide/setup-message-buttons.png" alt="Message buttons"></a><figcaption>Message buttons</figcaption></figure>
+            <figure><a href="Guide/setup-panel-spacing.png"><img loading="lazy" src="Guide/setup-panel-spacing.png" alt="Panel spacing"></a><figcaption>Panel spacing</figcaption></figure>
+            <figure><a href="Guide/setup-tab-buttons.png"><img loading="lazy" src="Guide/setup-tab-buttons.png" alt="Tab buttons"></a><figcaption>Tab buttons</figcaption></figure>
+            <figure><a href="Guide/setup-background.png"><img loading="lazy" src="Guide/setup-background.png" alt="Background"></a><figcaption>Background</figcaption></figure>
+            <figure><a href="Guide/setup-graphics.png"><img loading="lazy" src="Guide/setup-graphics.png" alt="Graphics"></a><figcaption>Graphics</figcaption></figure>
           </div>
         </div>
         <div class="note">
@@ -580,6 +586,13 @@ button[data-hview="gifts"].wait{background:orange;color:#111}
   <p class="caption" id="caption"></p>
 </div>
 <div class="menu" id="menu"></div>
+<div id="shotView" hidden>
+  <button type="button" id="shotClose">Close</button>
+  <figure>
+    <img id="shotImg" alt="">
+    <figcaption id="shotCap"></figcaption>
+  </figure>
+</div>
 <script>
 const STOP = new Set("a about above after again against all almost already also although always am an and another any are aren't as at be because been before being below between both but by can can't cannot could couldn't did didn't do does doesn't doing don't down during each either else enough even ever every few for from further had hadn't has hasn't have haven't having he he'd he'll he's her here here's hers herself him himself his how how's however i i'd i'll i'm i've if in into is isn't it it's its itself just less let's little many me more most much mustn't my myself nearly neither never no nor not now of off often on once only or other others ought our ours ourselves out over own quite rather really same shan't she she'd she'll she's should shouldn't since so some sometimes still such than that that's the their theirs them themselves then there there's these they they'd they'll they're they've this those though through to too under unless until up usually very was wasn't we we'd we'll we're we've were weren't what what's when when's where where's whether which while who who's whom why why's with won't would wouldn't yet you you'd you'll you're you've your yours yourself yourselves".split(" "));
 const THEMES = {
@@ -2630,6 +2643,25 @@ $("lastChat").addEventListener("keydown", e=>{
     : `${name?"Nobody by that name has spoken.":"Type a nickname, then press Enter."} <button type="button" id="lastChatClose" class="tiny">Close</button>`;
   $("lastChatClose").onclick = ()=>{ box.style.display = "none"; };
 });
+const shotView = $("shotView");
+function closeShot(){
+  shotView.hidden = true;
+  $("shotImg").removeAttribute("src");
+}
+document.querySelectorAll(".shots a").forEach(link=>{
+  link.addEventListener("click", e=>{
+    e.preventDefault();
+    const img = link.querySelector("img");
+    $("shotImg").src = link.getAttribute("href");
+    $("shotImg").alt = img ? img.alt : "";
+    const cap = link.parentElement.querySelector("figcaption");
+    $("shotCap").textContent = cap ? cap.textContent : "";
+    shotView.hidden = false;
+  });
+});
+$("shotClose").onclick = closeShot;
+shotView.addEventListener("click", e=>{ if (e.target === shotView) closeShot(); });
+document.addEventListener("keydown", e=>{ if (e.key === "Escape" && !shotView.hidden) closeShot(); });
 forgetLoad();
 show("all");
 </script>
