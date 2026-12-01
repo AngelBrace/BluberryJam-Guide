@@ -677,7 +677,7 @@ const messages = raw.sort((a,b)=>a.time.localeCompare(b.time)||a.platform.locale
   messages.forEach(m=>{ m.num = ++counts[m.platform]; });
 }
 const captions = {
-  all:"'All' mixes both practice logs by the clock. The 'YouTube' lines start at 22:17:10. The purple pizza lines join at 22:17:35. This is a mock up, so emote names and emoji are drawn as ordinary Google emoji pictures. When online, real Twitch channel emotes are shown. A donation, a spoken line, a mod tag, and “stream offline” are ordinary rows. The number at the right end of each row counts the lines in that room.",
+  all:"'All' mixes both practice logs by the clock. The 'YouTube' lines start at 22:17:10. The purple pizza lines join at 22:17:35. This is a mock up, so emote names and emoji are drawn as ordinary Google emoji pictures. When online, real Twitch channel emotes are shown. A donation, a spoken line, a mod tag, and “stream offline” are ordinary rows. The number at the right end of each row counts the lines in that room. In the app, scroll up and the list stays where you are while new lines arrive. Scroll to the end, or press Latest, and it follows again.",
   twitch:"'Twitch' keeps the purple rows. This room is the void pizza. This is a mock up. When online, real Twitch channel emotes are shown.",
   youtube:"'YouTube' keeps the dark rows with the red edge. This room is the potato argument.",
   "twitch-chat":"'Twitch Chat' is the live Twitch room. It is the chat only, with no stream video and no stream audio. This is a mock up of that page. The real page stays open while you look at the other tabs. When online, real Twitch channel emotes are shown.",
